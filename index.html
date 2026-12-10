@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>المكتب 3D — motion-studio</title>
+<meta name="description" content="مكتب موشن ستوديو ثلاثي الأبعاد: ستة مكاتب، كل موظف في مكتبه، واجتماعهم على خطة الأسبوع.">
+<meta name="theme-color" content="#1B1D3A">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231B1D3A'/%3E%3Crect x='7' y='9' width='18' height='14' rx='4' fill='%231FB5C4'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="3d.css">
+</head>
+<body>
+
+<canvas id="scene" aria-label="مشهد ثلاثي الأبعاد لمكتب الاستوديو"></canvas>
+
+<div class="hud" id="hud">
+
+  <header class="hud-top">
+    <div class="brand">
+      <span class="chip chip-latin" dir="ltr">motion-studio</span>
+      <h1>المكتب <span class="thin">ثلاثي الأبعاد</span></h1>
+    </div>
+    
+  </header>
+
+  <div class="legend" id="legend">
+    <span class="legend-item"><i class="dot dot-teal"></i>حكيم <b>ChatGPT</b></span>
+    <span class="legend-item"><i class="dot dot-orange"></i>المرابط <b>Gemini</b></span>
+    <span class="legend-item"><i class="dot dot-green"></i>يحيى <b>مكتب الإنتاج</b></span>
+    <span class="legend-item"><i class="dot dot-yellow"></i>غني <b>مظهر الحساب</b></span>
+    <span class="legend-item"><i class="dot dot-purple"></i>حليم <b>OpenCode · Gemini CLI</b></span>
+    <span class="legend-item"><i class="dot dot-blue"></i>الهاكر المحترف <b>أدوات مفتوحة المصدر</b></span>
+  </div>
+
+  <div class="hud-bottom">
+    <div class="speech" id="speech" hidden aria-live="polite">
+      <span class="speech-who" id="speechWho">حكيم</span>
+      <p class="speech-line" id="speechLine"></p>
+    </div>
+    <p class="hint">اسحب باش تدور، وبإصبعين تقرّب.</p>
+    <div class="controls">
+      <button class="live-btn" id="liveBtn" type="button">نقاش حي</button>
+      <button class="live-btn chat-open" id="chatOpen" type="button">كلّم الموظفين</button>
+      <div class="scenes" role="tablist" aria-label="المشاهد">
+      <button type="button" class="scene-btn is-active" data-scene="desks" role="tab" aria-selected="true">
+        <span class="scene-name">المكاتب</span>
+        <span class="scene-hint">كل واحد في شغلو</span>
+      </button>
+      <button type="button" class="scene-btn" data-scene="meeting" role="tab" aria-selected="false">
+        <span class="scene-name">الاجتماع</span>
+        <span class="scene-hint">خطة الأسبوع الجاي</span>
+      </button>
+    </div>
+    </div>
+  </div>
+
+  <section class="chat" id="chat" hidden aria-label="محادثة مع الموظفين">
+    <header class="chat-head">
+      <span class="chat-title">كلّم الموظفين</span>
+      <button class="chat-learn" id="learnOpen" type="button">تعلّم</button>
+      <button class="chat-close" id="chatClose" type="button">إغلاق</button>
+    </header>
+    <div class="chat-tabs" id="chatTabs" role="tablist">
+      <button type="button" class="chat-tab is-active" data-who="hakim" role="tab" aria-selected="true">حكيم</button>
+      <button type="button" class="chat-tab" data-who="murabit" role="tab" aria-selected="false">المرابط</button>
+      <button type="button" class="chat-tab" data-who="yahya" role="tab" aria-selected="false">يحيى</button>
+      <button type="button" class="chat-tab" data-who="all" role="tab" aria-selected="false">الثلاثة</button>
+      <button type="button" class="chat-tab" data-who="ghani" role="tab" aria-selected="false">غني</button>
+      <button type="button" class="chat-tab" data-who="halim" role="tab" aria-selected="false">حليم</button>
+      <button type="button" class="chat-tab" data-who="hacker" role="tab" aria-selected="false">الهاكر المحترف</button>
+      <button type="button" class="chat-tab" data-who="room" role="tab" aria-selected="false">الغرفة</button>
+    </div>
+    <div class="chat-log" id="chatLog" aria-live="polite"></div>
+    <div class="learn-list" id="learnList" hidden></div>
+    <form class="chat-form" id="chatForm">
+      <textarea id="chatInput" rows="1" placeholder="اكتب بالليبي…" aria-label="رسالتك"></textarea>
+      <button type="submit" id="chatSend">أرسل</button>
+    </form>
+  </section>
+
+  <div class="loading" id="loading">
+    <span class="loading-dot"></span>
+    <span>نجهّزو المكتب…</span>
+  </div>
+
+  <p class="fatal" id="fatal" hidden></p>
+</div>
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "./vendor/three.module.js"
+  }
+}
+</script>
+<script type="module" src="./scene.js"></script>
+</body>
+</html>
